@@ -48,6 +48,7 @@ const parishContact = {
 // featuredEnd: "2026-12-31",  // Opcional. Si se omite, no caduca.
 // Sin featuredStart ni featuredEnd, el destacado es permanente.
 
+// published: false oculta la ficha sin borrar sus datos. Cambia a true para recuperarla.
 const parishCards = [
   {
     id: "coro-parroquial",
@@ -55,7 +56,8 @@ const parishCards = [
     section: "vida-parroquial",
     eyebrow: "Para todas las edades",
     title: "Coro parroquial",
-    image: "images/logo_parroquia_1.jpeg",
+    image: "images/coro_parroquia.jpg",
+    imageAlt: "Órgano y coro en el interior de una iglesia",
     summary: "Cantamos juntos para alabar a Dios y cuidar la belleza de la liturgia.",
     descriptionHtml: `<p><span aria-hidden="true">🎶</span> ¡Nos gustaría formar un coro en la parroquia Jesús y San Martín para alabar a Dios en la liturgia, cuidando especialmente su belleza! Si tienes oído, voz y disponibilidad, te invitamos a participar.</p>
       <p><span aria-hidden="true">🙌</span> <strong>Para todas las edades.</strong></p>
@@ -149,6 +151,7 @@ const parishCards = [
   // GRUPO: Primera Comunión (también aparece en: Sacramentos)
   {
   "id": "primera-comunion",
+    published: false,
   "categories": [
     "infancia",
     "sacramentos"
@@ -248,6 +251,7 @@ const parishCards = [
   // GRUPO: Alpha Jóvenes (también aparece en: Adolescentes y jóvenes)
   {
   "id": "alpha-jovenes",
+    published: false,
   "categories": [
     "primer-anuncio",
   ],
@@ -270,6 +274,7 @@ const parishCards = [
   // GRUPO: Alpha Adultos
   {
   "id": "alpha-adultos",
+    published: false,
   "categories": [
     "primer-anuncio"
   ],
@@ -325,6 +330,7 @@ const parishCards = [
   // GRUPO: Jóvenes trabajadores
   {
     id: "jovenes_trabajadores",
+    published: false,
     categories: ["adultos"],
     section: "adultos",
     eyebrow: "Jovenes trabajadores",
@@ -347,6 +353,7 @@ const parishCards = [
   // GRUPO: Escuela de Biblia
   {
   "id": "escuela-biblia",
+    published: false,
   "categories": [
     "adultos"
   ],
@@ -369,6 +376,7 @@ const parishCards = [
   // GRUPO: Oración de Madres
   {
   "id": "oracion-madres",
+    published: false,
   "categories": [
     "adultos"
   ],
@@ -395,6 +403,7 @@ const parishCards = [
   // GRUPO: Preparación para el Bautismo
   {
   "id": "bautismo",
+    published: false,
   "categories": [
     "sacramentos"
   ],
@@ -417,6 +426,7 @@ const parishCards = [
   // GRUPO: Confirmación de adultos (también aparece en: Adultos)
   {
   "id": "confirmacion-adultos",
+    published: false,
   "categories": [
     "sacramentos",
     "adultos"
@@ -444,6 +454,7 @@ const parishCards = [
   // GRUPO: Cursos prematrimoniales
   {
   "id": "prematrimoniales",
+    published: false,
   "categories": [
     "novios"
   ],
@@ -466,6 +477,7 @@ const parishCards = [
   // GRUPO: Curso para novios
   {
   "id": "curso-novios",
+    published: false,
   "categories": [
     "novios"
   ],
@@ -551,6 +563,7 @@ const parishCards = [
   // GRUPO: Eucaristía
   {
   "id": "eucaristia",
+    published: false,
   "categories": [
     "oracion"
   ],
@@ -573,6 +586,7 @@ const parishCards = [
   // GRUPO: Confesión
   {
   "id": "confesion",
+    published: false,
   "categories": [
     "oracion"
   ],
@@ -595,6 +609,7 @@ const parishCards = [
   // GRUPO: Adoración al Santísimo
   {
   "id": "adoracion",
+    published: false,
   "categories": [
     "oracion"
   ],
@@ -617,6 +632,7 @@ const parishCards = [
   // GRUPO: Hora Santa
   {
   "id": "hora-santa",
+    published: false,
   "categories": [
     "oracion"
   ],
@@ -639,6 +655,7 @@ const parishCards = [
   // GRUPO: Charlas cuaresmales
   {
   "id": "charlas-cuaresmales",
+    published: false,
   "categories": [
     "oracion"
   ],
@@ -662,9 +679,27 @@ const parishCards = [
   // TARJETA: ENCUENTROS Y ACTIVIDADES
   // ==================================================
 
+  // GRUPO: Costura
+  {
+  "id": "costura",
+  "categories": [
+    "comunidad"
+  ],
+  "section": "comunidad",
+  "title": "Curso de costura",
+  "eyebrow": "Gratuito y para todos",
+  "published": true,
+  "image": "images/Costura.jpeg",
+  "imageAlt": "Cartel del curso gratuito de costura: para todos los públicos y niveles, inscripciones hasta el 14 de diciembre",
+  "summary": "Aprende, crea y comparte en comunidad. Curso gratuito para todos los niveles, desde enero, los jueves de 17:30 a 18:30.",
+  "descriptionHtml": "<p><strong>¡Tenemos un plan entre hilos y agujas!</strong></p><p>En la parroquia Jesús y San Martín abrimos un curso de costura gratuito y para todos. No importa si nunca has cosido o si ya tienes algo de experiencia, ¡aquí hay sitio para todos!</p><p>Aprender, crear, compartir y pasar un buen rato en comunidad.</p><p>¿Te apuntas? <strong>¡Las inscripciones estarán abiertas hasta el 14 de diciembre!</strong></p><p>¡No dejes pasar la oportunidad y ven a coser con nosotros!</p><p>Empezamos en enero los <strong>jueves de 17:30 a 18:30</strong>. Apúntate en el formulario de inscripción que encontrarás a continuación.</p>",
+  "signupUrl": "https://docs.google.com/forms/d/e/1FAIpQLSclPFPj6TnTgGshLRdnaNUzcZE8zn3oT6hbKACeyTQols0lPA/viewform"
+},
+
   // GRUPO: Belenismo
   {
   "id": "belenismo",
+    published: false,
   "categories": [
     "comunidad"
   ],
@@ -687,6 +722,7 @@ const parishCards = [
   // GRUPO: Convivencia parroquial
   {
   "id": "convivencia",
+    published: false,
   "categories": [
     "comunidad"
   ],
@@ -825,7 +861,33 @@ const parishIdentityCards = [
         <li>Anunciar el Evangelio y servir a quienes más lo necesitan.</li>
       </ul>
     `,
-    members: []
+    // Añade la presentación de cada miembro en description.
+    members: [
+  {
+    "name": "Padre José Luis",
+    "image": "images/Padre José Luis.jpeg",
+    "imageAlt": "Retrato del padre José Luis",
+    "description": ""
+  },
+  {
+    "name": "Padre Pablo",
+    "image": "images/Padre Pablo.jpeg",
+    "imageAlt": "Retrato del padre Pablo",
+    "description": ""
+  },
+  {
+    "name": "Gonzalo · Seminarista",
+    "image": "images/Seminarista Gonzalo.jpeg",
+    "imageAlt": "Retrato del seminarista Gonzalo",
+    "description": ""
+  },
+  {
+    "name": "Hnas. Fraternidad",
+    "image": "images/Hna Fraternidad.jpeg",
+    "imageAlt": "Hermanas de la Fraternidad",
+    "description": ""
+  }
+]
   },
   {
     id: "comunicaciones",
@@ -873,5 +935,5 @@ const parishAnnouncements = [
   {id: "confirmacion-adultos", title: "Catequesis de Confirmación de adultos", summary: "Un camino para profundizar en la fe y preparar la Confirmación.", image: "images/Confirmation_card.jpeg", href: "detalle.html?id=confirmacion-adultos", priority: 2},
   {id: "alpha", title: "Cenas Alpha · Jóvenes y adultos", summary: "Las cenas Alpha ya han comenzado. Un espacio para compartir mesa y conversar sobre la vida y la fe.", image: "images/cena_alfa_1.jpg", href: "categoria.html?id=primer-anuncio", priority: 3},
   {id: "alcala", title: "Próxima salida: Alcalá de Henares", summary: "14 de noviembre: visita guiada a la Catedral Magistral, recorrido por la ciudad y comida juntos. Consulta la información y cómo inscribirte.", image: "images/Cruz monte.png", href: "cultura-fe.html#proxima-salida", priority: 4},
-  {id: "coro", title: "¡Forma parte del coro parroquial!", summary: "Para todas las edades. Ensayos los domingos a las 11:00, antes de la misa de las 12:00.", image: "images/logo_parroquia_1.jpeg", href: "detalle.html?id=coro-parroquial", priority: 5}
+  {id: "coro", title: "¡Forma parte del coro parroquial!", summary: "Para todas las edades. Ensayos los domingos a las 11:00, antes de la misa de las 12:00.", image: "images/coro_parroquia.jpg", href: "detalle.html?id=coro-parroquial", priority: 5}
 ];

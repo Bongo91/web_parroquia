@@ -281,3 +281,20 @@ muestran como tarjetas de Vida parroquial.
 enfermos. La visita de enfermos cuenta con una página informativa y un enlace
 para preparar una consulta por correo; no publica horarios ni condiciones que
 aún no estén confirmados.
+
+
+## Ocultar y recuperar grupos incompletos
+
+En `content.js`, `published: false` oculta una ficha conservando todos sus datos.
+Para volver a mostrarla, completa su descripción y una vía de contacto o formulario
+válido y cambia el valor a `published: true` (o elimina ese campo).
+La publicación se decide expresamente; no se deduce automáticamente del texto.
+
+Las fichas ocultas no aparecen en listados, búsquedas, grupos relacionados ni
+accesos directos. Las categorías sin propuestas visibles y los anuncios que
+apuntan a ellas o a fichas ocultas tampoco se muestran. Se recuperan automáticamente
+cuando vuelve a publicarse el contenido correspondiente. Los eventos conservan
+sus datos, pero no enlazan a fichas ocultas.
+
+Se han ocultado temporalmente las 16 fichas seleccionadas y Jóvenes trabajadores.
+Cultura y Fe y Montaña conservan su visibilidad.

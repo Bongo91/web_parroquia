@@ -180,8 +180,9 @@ document.addEventListener('keydown', event => {
 
 // EDITABLE CARDS
 
-function getCards(){
-  return typeof parishCards !== 'undefined' && Array.isArray(parishCards) ? parishCards : [];
+function getCards(includeHidden = false){
+  const cards = typeof parishCards !== 'undefined' && Array.isArray(parishCards) ? parishCards : [];
+  return includeHidden ? cards : cards.filter(card => card.published !== false);
 }
 
 function getEvents(){
@@ -309,6 +310,16 @@ function createFeaturedItem(card, hidden){
   return item;
 }
 
+// Oculta anuncios que llevan a fichas ocultas o categorías sin propuestas visibles.
+function isAnnouncementVisible(item){
+  if(!item.href) return true;
+  const [page, query] = item.href.split('?');
+  const id = new URLSearchParams(query).get('id');
+  if(page === 'detalle.html') return getCards().some(card => card.id === id);
+  if(page === 'categoria.html') return getCategoryCards(id).length > 0;
+  return true;
+}
+
 function renderFeaturedContent(){
   const container = document.getElementById('featured-content');
   const toggle = document.getElementById('featured-toggle');
@@ -316,7 +327,7 @@ function renderFeaturedContent(){
 
   const today = startOfToday();
   const announcements = typeof parishAnnouncements !== 'undefined' ? parishAnnouncements : [];
-  const featuredCards = announcements.map(item => ({...item, featured: true,
+  const featuredCards = announcements.filter(isAnnouncementVisible).map(item => ({...item, featured: true,
     featuredStart: item.start, featuredEnd: item.end, featuredPriority: item.priority}))
     .filter(card => isFeaturedActive(card, today))
     .sort((a, b) => {
@@ -508,7 +519,17 @@ function getGroupContacts(card){
 }
 
 function buildInquiryMailto(email, groupTitle, subject, message){
-  return `mailto:${email}?subject=${encodeURIComponent(`[${groupTitle}] ${subject.trim()}`)}&body=${encodeURIComponent(message.trim())}`;
+  return `mailto:${email}?subject=${encodeURIComponent(`[${groupTitle}] - ${subject.trim()}`)}&body=${encodeURIComponent(message.trim())}`;
+}
+
+function buildInquiryWebmail(provider, email, groupTitle, subject, message){
+  const title = `[${groupTitle}] - ${subject.trim()}`;
+  if(provider === 'gmail'){
+    const params = new URLSearchParams({view: 'cm', fs: '1', to: email, su: title, body: message.trim()});
+    return `https://mail.google.com/mail/?${params}`;
+  }
+  const params = new URLSearchParams({to: email, subject: title, body: message.trim()});
+  return `https://outlook.live.com/mail/0/deeplink/compose?${params}`;
 }
 
 function renderGroupContact(card){
@@ -541,20 +562,39 @@ function renderGroupContact(card){
     inquiry.className = 'group-inquiry';
     inquiry.innerHTML = `<summary>Enviar una consulta</summary>
       <form class="inquiry-form">
-        <p id="inquiry-help">Se abrirá tu aplicación de correo con el mensaje preparado. Revísalo y pulsa Enviar allí. Si no se abre, puedes escribirnos al correo indicado arriba.</p>
+        <p id="inquiry-help">Elige dónde preparar el correo. La aplicación predeterminada necesita estar configurada en tu dispositivo. Si no se abre, prueba Gmail u Outlook web. Revisa el borrador y envíalo desde tu correo.</p>
         <label for="inquiry-subject">Asunto</label>
         <input id="inquiry-subject" name="subject" required maxlength="150" placeholder="¿En qué podemos ayudarte?">
         <label for="inquiry-message">Mensaje</label>
         <textarea id="inquiry-message" name="message" rows="5" required maxlength="2000"></textarea>
-        <button class="btn" type="submit" aria-describedby="inquiry-help">Abrir correo para enviar</button>
+        <div class="detail-actions">
+          <button class="btn" type="submit" name="provider" value="default" aria-describedby="inquiry-help">Abrir correo para enviar</button>
+          <button class="btn btn-secondary" type="submit" name="provider" value="gmail">Abrir en Gmail</button>
+          <button class="btn btn-secondary" type="submit" name="provider" value="outlook">Abrir en Outlook web</button>
+        </div>
+        <p class="inquiry-status" role="status" hidden></p>
       </form>`;
     const form = inquiry.querySelector('form');
+    form.addEventListener('input', event => {
+      if(typeof event.target.setCustomValidity === 'function') event.target.setCustomValidity('');
+    });
     form.addEventListener('submit', event => {
       event.preventDefault();
       const subject = form.elements.namedItem('subject');
       const message = form.elements.namedItem('message');
-      if(!subject.value.trim() || !message.value.trim()) return;
-      window.location.href = buildInquiryMailto(parishContact.email, card.title, subject.value, message.value);
+      subject.setCustomValidity(subject.value.trim() ? '' : 'Escribe el asunto de tu consulta.');
+      message.setCustomValidity(message.value.trim() ? '' : 'Escribe el mensaje de tu consulta.');
+      if(!form.reportValidity()) return;
+      const provider = event.submitter?.value || 'default';
+      const status = inquiry.querySelector('.inquiry-status');
+      status.hidden = false;
+      if(provider === 'gmail' || provider === 'outlook'){
+        status.textContent = 'Se ha solicitado abrir tu correo en otra pestaña. Revisa el borrador y pulsa Enviar allí. Si no aparece, comprueba si el navegador ha bloqueado la pestaña.';
+        window.open(buildInquiryWebmail(provider, parishContact.email, card.title, subject.value, message.value), '_blank', 'noopener,noreferrer');
+      } else {
+        status.textContent = 'Se ha solicitado abrir tu aplicación de correo. Si no ocurre nada, usa Gmail u Outlook web, o copia el asunto y el mensaje en tu correo.';
+        window.location.href = buildInquiryMailto(parishContact.email, card.title, subject.value, message.value);
+      }
     });
     section.appendChild(inquiry);
   }
@@ -563,7 +603,8 @@ function renderGroupContact(card){
 
 // DIRECTORIO Y CATEGORÍAS (contenido local de content.js)
 function getCategories(){
-  return typeof parishCategories !== 'undefined' ? parishCategories : [];
+  return typeof parishCategories !== 'undefined'
+    ? parishCategories.filter(category => getCategoryCards(category.id).length > 0) : [];
 }
 
 function getCategoryCards(id){
@@ -762,11 +803,11 @@ function renderIdentityDetailPage(){
           ${card.members.length
             ? `<div class="page-card-grid identity-member-grid">${card.members.map(member => `
                 <article class="page-card identity-member-card reveal">
-                  <img src="${member.image || 'images/logo_parroquia_1.jpeg'}" alt="${member.imageAlt || member.name}" loading="lazy" width="800" height="800">
+                  <img src="${member.image || 'images/logo_parroquia_1.jpeg'}" alt="${member.imageAlt || member.name}" loading="lazy" width="1200" height="1600">
                   <div>
                     <h3>${member.name}</h3>
                     ${member.role ? `<p class="identity-member-role">${member.role}</p>` : ''}
-                    ${member.description ? `<p>${member.description}</p>` : ''}
+                    <p class="identity-member-description${member.description ? '' : ' is-empty'}">${member.description || ''}</p>
                   </div>
                 </article>`).join('')}</div>`
             : '<div class="identity-members-empty"><p>Próximamente incorporaremos aquí los nombres, responsabilidades y fotografías de los miembros del equipo parroquial.</p></div>'}
@@ -1038,7 +1079,7 @@ function setupCalendarFilters(){
   const filters = document.querySelectorAll('.calendar-filter');
   if(!filters.length) return;
 
-  validatePastoralEvents(getEvents(), getCards());
+  validatePastoralEvents(getEvents(), getCards(true));
 
   filters.forEach(button => {
     button.addEventListener('click', () => {

@@ -1951,3 +1951,56 @@ footer h3{
   .parish-search-row { flex-direction: column; }
   .parish-search-row button { align-self: flex-start; }
 }
+
+
+/* Equipo parroquial: fotografía a la izquierda y espacio para su presentación. */
+.page-card-grid.identity-member-grid{
+  grid-template-columns:minmax(0,1fr);
+}
+.page-card.identity-member-card{
+  display:grid;
+  grid-template-columns:minmax(0,280px) minmax(0,1fr);
+  align-items:stretch;
+
+}
+.page-card.identity-member-card > img{
+  width:100%;
+  height:auto;
+  aspect-ratio:3/4;
+  object-fit:contain;
+  align-self:start;
+}
+.page-card.identity-member-card > div{
+  min-width:0;
+  padding:clamp(24px,4vw,48px);
+  overflow-wrap:anywhere;
+}
+.identity-member-description{
+  white-space:pre-line;
+}
+.identity-member-description.is-empty{
+  min-height:160px;
+  margin:0;
+}
+@media (max-width:600px){
+  .page-card.identity-member-card{
+    grid-template-columns:minmax(0,1fr);
+  }
+  .page-card.identity-member-card > img{
+    max-width:280px;
+    justify-self:center;
+  }
+  .identity-member-description.is-empty{
+    min-height:80px;
+  }
+}
+
+/* El cartel de Costura debe poder leerse completo. */
+img[src="images/Costura.jpeg"]{
+  object-fit:contain !important;
+  background:#fff;
+}
+.detail-image img[src="images/Costura.jpeg"]{
+  height:auto;
+  aspect-ratio:auto;
+}
