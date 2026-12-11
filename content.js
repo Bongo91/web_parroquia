@@ -933,7 +933,6 @@ const parishIdentityCards = [
 // Para eventos puntuales, indica en end el último día del evento: después se ocultan automáticamente.
 // Los anuncios de Cultura y Fe enlazan siempre a cultura-fe.html#proxima-salida.
 const parishAnnouncements = [
-  {id: "hollywins", title: "Hollywins", summary: "Una nueva actividad para compartir en la parroquia. Próximamente publicaremos los detalles.", image: "images/logo_parroquia_1.jpeg", priority: 1},
   {id: "confirmacion-adultos", title: "Catequesis de Confirmación de adultos", summary: "Un camino para profundizar en la fe y preparar la Confirmación.", image: "images/Confirmation_card.jpeg", href: "detalle.html?id=confirmacion-adultos", priority: 2},
   {id: "alpha", title: "Cenas Alpha · Jóvenes y adultos", summary: "Las cenas Alpha ya han comenzado. Un espacio para compartir mesa y conversar sobre la vida y la fe.", image: "images/cena_alfa_1.jpg", href: "categoria.html?id=primer-anuncio", priority: 3},
   {id: "alcala", end: "2026-11-14", title: "Próxima salida: Alcalá de Henares", summary: "14 de noviembre: visita guiada a la Catedral Magistral, recorrido por la ciudad y comida juntos. Consulta la información y cómo inscribirte.", image: "images/Cruz monte.png", href: "cultura-fe.html#proxima-salida", priority: 4},
