@@ -864,27 +864,28 @@ const parishIdentityCards = [
     // Añade la presentación de cada miembro en description.
     members: [
   {
-    "name": "Padre José Luis",
-    "image": "images/Padre José Luis.jpeg",
-    "imageAlt": "Retrato del padre José Luis",
-    "description": ""
-  },
-  {
     "name": "Padre Pablo",
     "image": "images/Padre Pablo.jpeg",
     "imageAlt": "Retrato del padre Pablo",
     "description": ""
   },
   {
-    "name": "Gonzalo · Seminarista",
+    "name": "Padre José Luis",
+    "image": "images/Padre José Luis.jpeg",
+    "imageAlt": "Retrato del padre José Luis",
+    "description": ""
+  },
+  {
+    "name": "Seminarista Gonzalo",
     "image": "images/Seminarista Gonzalo.jpeg",
     "imageAlt": "Retrato del seminarista Gonzalo",
     "description": ""
   },
   {
-    "name": "Hnas. Fraternidad",
+    "name": "Pilar, María y Olga",
+    "role": "Hermanas de la Fraternidad Seglar En El Corazón de Cristo",
     "image": "images/Hna Fraternidad.jpeg",
-    "imageAlt": "Hermanas de la Fraternidad",
+    "imageAlt": "Hermanas de la Fraternidad Seglar En El Corazón de Cristo",
     "description": ""
   }
 ]
@@ -929,11 +930,12 @@ const parishIdentityCards = [
 
 // TABLÓN: sin fechas el anuncio es fijo. Con start/end se publica en ese periodo.
 // Para un mes de publicación, indica las dos fechas AAAA-MM-DD. href es opcional.
+// Para eventos puntuales, indica en end el último día del evento: después se ocultan automáticamente.
 // Los anuncios de Cultura y Fe enlazan siempre a cultura-fe.html#proxima-salida.
 const parishAnnouncements = [
   {id: "hollywins", title: "Hollywins", summary: "Una nueva actividad para compartir en la parroquia. Próximamente publicaremos los detalles.", image: "images/logo_parroquia_1.jpeg", priority: 1},
   {id: "confirmacion-adultos", title: "Catequesis de Confirmación de adultos", summary: "Un camino para profundizar en la fe y preparar la Confirmación.", image: "images/Confirmation_card.jpeg", href: "detalle.html?id=confirmacion-adultos", priority: 2},
   {id: "alpha", title: "Cenas Alpha · Jóvenes y adultos", summary: "Las cenas Alpha ya han comenzado. Un espacio para compartir mesa y conversar sobre la vida y la fe.", image: "images/cena_alfa_1.jpg", href: "categoria.html?id=primer-anuncio", priority: 3},
-  {id: "alcala", title: "Próxima salida: Alcalá de Henares", summary: "14 de noviembre: visita guiada a la Catedral Magistral, recorrido por la ciudad y comida juntos. Consulta la información y cómo inscribirte.", image: "images/Cruz monte.png", href: "cultura-fe.html#proxima-salida", priority: 4},
+  {id: "alcala", end: "2026-11-14", title: "Próxima salida: Alcalá de Henares", summary: "14 de noviembre: visita guiada a la Catedral Magistral, recorrido por la ciudad y comida juntos. Consulta la información y cómo inscribirte.", image: "images/Cruz monte.png", href: "cultura-fe.html#proxima-salida", priority: 4},
   {id: "coro", title: "¡Forma parte del coro parroquial!", summary: "Para todas las edades. Ensayos los domingos a las 11:00, antes de la misa de las 12:00.", image: "images/coro_parroquia.jpg", href: "detalle.html?id=coro-parroquial", priority: 5}
 ];

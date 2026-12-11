@@ -1953,46 +1953,32 @@ footer h3{
 }
 
 
-/* Equipo parroquial: fotografía a la izquierda y espacio para su presentación. */
+/* Equipo parroquial: foto y nombre dentro de una misma tarjeta. */
 .page-card-grid.identity-member-grid{
-  grid-template-columns:minmax(0,1fr);
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
+  align-items:start;
 }
 .page-card.identity-member-card{
-  display:grid;
-  grid-template-columns:minmax(0,280px) minmax(0,1fr);
-  align-items:stretch;
-
+  display:block;
 }
 .page-card.identity-member-card > img{
+  display:block;
   width:100%;
   height:auto;
   aspect-ratio:3/4;
   object-fit:contain;
-  align-self:start;
 }
 .page-card.identity-member-card > div{
   min-width:0;
-  padding:clamp(24px,4vw,48px);
+  padding:24px;
+  text-align:center;
   overflow-wrap:anywhere;
 }
 .identity-member-description{
   white-space:pre-line;
 }
 .identity-member-description.is-empty{
-  min-height:160px;
-  margin:0;
-}
-@media (max-width:600px){
-  .page-card.identity-member-card{
-    grid-template-columns:minmax(0,1fr);
-  }
-  .page-card.identity-member-card > img{
-    max-width:280px;
-    justify-self:center;
-  }
-  .identity-member-description.is-empty{
-    min-height:80px;
-  }
+  display:none;
 }
 
 /* El cartel de Costura debe poder leerse completo. */
