@@ -805,8 +805,10 @@ function renderIdentityDetailPage(){
                 <article class="page-card identity-member-card reveal">
                   <img src="${member.image || 'images/logo_parroquia_1.jpeg'}" alt="${member.imageAlt || member.name}" loading="lazy" width="1200" height="1600">
                   <div>
+                    ${member.logo ? `<img class="community-logo" src="${member.logo}" alt="${member.logoAlt || 'Logotipo de la comunidad'}" loading="lazy">` : ''}
                     <h3>${member.name}</h3>
                     ${member.role ? `<p class="identity-member-role">${member.role}</p>` : ''}
+                    ${member.href ? `<a class="identity-member-link" href="${member.href}" target="_blank" rel="noopener noreferrer">${member.linkLabel || "Conocer la comunidad"}<span class="sr-only"> (se abre en una pestaña nueva)</span></a>` : ''}
                     <p class="identity-member-description${member.description ? '' : ' is-empty'}">${member.description || ''}</p>
                   </div>
                 </article>`).join('')}</div>`

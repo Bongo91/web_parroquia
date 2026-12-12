@@ -193,7 +193,7 @@ const parishCards = [
   "section": "juventud",
   "title": "Juveniles",
   "image": "images/grupo_jovenes.jpeg",
-  "summary": "Un espacio de catequesis para compartir la fe, la amistad y las preguntas propias de los años de ESO.",
+  "summary": "Para jóvenes de 2.º a 4.º de ESO. Un espacio de catequesis para compartir la fe, la amistad y las preguntas de esta etapa.",
   "description": "Un espacio de catequesis para crecer en la fe y compartir las preguntas de la adolescencia.",
   "descriptionHtml": `
     <p><strong>Juveniles</strong> está dirigido a quienes cursan de 2.º a 4.º de ESO. Es un espacio para crecer en la fe, hablar con libertad sobre las preguntas de esta etapa y compartir el camino con personas de la misma edad.</p>
@@ -426,17 +426,27 @@ const parishCards = [
   // GRUPO: Confirmación de adultos (también aparece en: Adultos)
   {
   "id": "confirmacion-adultos",
-    published: false,
+    published: true,
   "categories": [
     "sacramentos",
     "adultos"
   ],
   "section": "sacramentos",
   "title": "Confirmación de adultos",
-  "image": "images/logo_parroquia_1.jpeg",
-  "summary": "Preparación para recibir la Confirmación en la vida adulta.",
-  "description": "Preparación para recibir la Confirmación en la vida adulta. Próximamente ampliaremos la información de esta propuesta.",
-  "signupUrl": "",
+  "image": "images/Confirmación.jpeg",
+  "imageAlt": "Cartel de Confirmación de adultos: domingos de 13 a 14 horas",
+  "summary": "Preparación para recibir la Confirmación en la vida adulta. Comenzamos el 22 de noviembre, los domingos de 13 a 14 horas.",
+  "descriptionHtml": `
+    <p>Si eres adulto y todavía no has recibido la Confirmación, te invitamos a preparar este paso con nuestra comunidad. Compartiremos un camino para profundizar en la fe, conocer mejor al Espíritu Santo y vivir con alegría nuestro compromiso cristiano.</p>
+    <p><strong>Comenzamos el 22 de noviembre. Nos reunimos los domingos de 13 a 14 horas.</strong></p>
+    <p><strong>¡Anímate a dar este paso e inscríbete!</strong> Puedes apuntarte en la secretaría parroquial. Para solicitar la inscripción o resolver tus dudas, escríbenos a jesusysanmartin@gmail.com, llama al 916 840 374 o contacta a través del grupo de WhatsApp de la parroquia.</p>
+  `,
+  "contacts": [
+    {label: "Correo: jesusysanmartin@gmail.com", href: "mailto:jesusysanmartin@gmail.com"},
+    {label: "Teléfono fijo: 916 840 374", href: "tel:+34916840374"},
+    {label: "Grupo de WhatsApp de la parroquia", href: parishContact.whatsappUrl}
+  ],
+  "signupUrl": "mailto:jesusysanmartin@gmail.com?subject=Inscripci%C3%B3n%20a%20Confirmaci%C3%B3n%20de%20adultos",
 
 
 
@@ -453,26 +463,36 @@ const parishCards = [
 
   // GRUPO: Cursos prematrimoniales
   {
-  "id": "prematrimoniales",
-    published: false,
-  "categories": [
-    "novios"
-  ],
-  "section": "sacramentos",
-  "title": "Cursos prematrimoniales",
-  "image": "images/logo_parroquia_1.jpeg",
-  "summary": "Preparación para celebrar el sacramento del Matrimonio.",
-  "description": "Preparación para celebrar el sacramento del Matrimonio. Próximamente ampliaremos la información de esta propuesta.",
-  "signupUrl": "",
-
-
-
-  contactFormUrl: "",
-
-
-
-  "contactUrl": ""
-},
+    id: "prematrimoniales",
+    published: true,
+    categories: ["novios"],
+    section: "sacramentos",
+    title: "Curso prematrimonial",
+    image: "images/curso-prematrimonial.png",
+    imageAlt: "Alianzas de boda y el título Curso prematrimonial",
+    summary: "Preparad vuestro matrimonio con Jesús en el centro. Convocatorias en febrero, abril y mayo de 2027, de 20:45 a 22:00.",
+    descriptionHtml: `
+      <p>Jesús realizó el primer milagro de su vida pública en las bodas de Caná: convirtió el agua en vino y compartió la alegría de los esposos (Jn 2,1-11). Su presencia en aquella celebración muestra cuánto le importa el amor de los matrimonios y su deseo de acompañarlos.</p>
+      <p>Para los católicos, el matrimonio es un sacramento: una alianza de amor fiel en la que los esposos se entregan el uno al otro y reciben la gracia de Cristo para caminar juntos. En Caná, Jesús da testimonio de la bondad de esta unión y nos invita a hacerle un lugar en el hogar, en las alegrías y también en las dificultades.</p>
+      <p>El Cantar de los Cantares celebra un amor que las grandes aguas no pueden apagar (Ct 8,6-7). Esta imagen nos anima a cuidar cada día el amor con escucha, ternura, perdón y compromiso. Preparar la boda es también preparar una vida compartida.</p>
+      <h3>Preparad juntos vuestro matrimonio</h3>
+      <p>Os invitamos a participar en el curso prematrimonial de la parroquia: un tiempo para conversar, profundizar en el sacramento y poner vuestro proyecto de familia en manos de Dios.</p>
+      <h3>Convocatorias de 2027</h3>
+      <ul>
+        <li>Del <strong>8 al 12 de febrero</strong>.</li>
+        <li>Del <strong>12 al 16 de abril</strong>.</li>
+        <li>Del <strong>24 al 28 de mayo</strong>.</li>
+      </ul>
+      <p><strong>Horario de todas las convocatorias: de 20:45 a 22:00.</strong></p>
+      <p><strong>¡Inscribíos y empezad a preparar este camino juntos!</strong> Para solicitar la inscripción, indicad vuestros nombres y la convocatoria que os interesa por correo, llamad al fijo de la parroquia o contactad a través de nuestro grupo de WhatsApp.</p>
+    `,
+    signupUrl: "mailto:jesusysanmartin@gmail.com?subject=Inscripci%C3%B3n%20al%20curso%20prematrimonial",
+    contacts: [
+      {label: "Correo: jesusysanmartin@gmail.com", href: "mailto:jesusysanmartin@gmail.com"},
+      {label: "Teléfono fijo: 916 840 374", href: "tel:+34916840374"},
+      {label: "Grupo de WhatsApp de la parroquia", href: parishContact.whatsappUrl}
+    ]
+  },
 
   // GRUPO: Curso para novios
   {
@@ -509,6 +529,7 @@ const parishCards = [
   // GRUPO: Retiros
   {
     id: "retiros",
+    published: false,
     categories: ["oracion"],
     section: "actividades",
     eyebrow: "Oración",
@@ -537,6 +558,7 @@ const parishCards = [
   // GRUPO: Cómo rezar el rosario
   {
     id: "rosario",
+    published: false,
     categories: ["oracion"],
     section: "recursos",
     eyebrow: "Oración",
@@ -883,7 +905,11 @@ const parishIdentityCards = [
   },
   {
     "name": "Pilar, María y Olga",
-    "role": "Hermanas de la Fraternidad Seglar En El Corazón de Cristo",
+    "role": "Hermanas consagradas de la Fraternidad Seglar En El Corazón de Cristo",
+    "href": "https://www.fraternidadfscc.es/",
+    "linkLabel": "Conoce la fraternidad",
+    "logo": "images/logo_fraternidad.png",
+    "logoAlt": "Logotipo de la Fraternidad Seglar En El Corazón de Cristo",
     "image": "images/Hna Fraternidad.jpeg",
     "imageAlt": "Hermanas de la Fraternidad Seglar En El Corazón de Cristo",
     "description": ""
@@ -934,7 +960,7 @@ const parishIdentityCards = [
 // Los anuncios de Cultura y Fe enlazan siempre a cultura-fe.html#proxima-salida.
 const parishAnnouncements = [
   {id: "costura", title: "Curso de costura", eyebrow: "Gratuito y para todos", summary: "Aprende, crea y comparte en comunidad. Para todos los niveles, desde enero, los jueves de 17:30 a 18:30. Inscripciones abiertas hasta el 14 de diciembre.", image: "images/Costura.jpeg", href: "detalle.html?id=costura", priority: 1, end: "2026-12-14"},
-  {id: "confirmacion-adultos", title: "Catequesis de Confirmación de adultos", summary: "Un camino para profundizar en la fe y preparar la Confirmación.", image: "images/Confirmation_card.jpeg", href: "detalle.html?id=confirmacion-adultos", priority: 2},
+  {id: "confirmacion-adultos", title: "Catequesis de Confirmación de adultos", summary: "Un camino para profundizar en la fe y preparar la Confirmación.", image: "images/Confirmación.jpeg", href: "detalle.html?id=confirmacion-adultos", priority: 2},
   {id: "alpha", title: "Cenas Alpha · Jóvenes y adultos", summary: "Las cenas Alpha ya han comenzado. Un espacio para compartir mesa y conversar sobre la vida y la fe.", image: "images/cena_alfa_1.jpg", href: "categoria.html?id=primer-anuncio", priority: 3},
   {id: "alcala", end: "2026-11-14", title: "Próxima salida: Alcalá de Henares", summary: "14 de noviembre: visita guiada a la Catedral Magistral, recorrido por la ciudad y comida juntos. Consulta la información y cómo inscribirte.", image: "images/Cruz monte.png", href: "cultura-fe.html#proxima-salida", priority: 4},
   {id: "coro", title: "¡Forma parte del coro parroquial!", summary: "Para todas las edades. Ensayos los domingos a las 11:00, antes de la misa de las 12:00.", image: "images/coro_parroquia.jpg", href: "detalle.html?id=coro-parroquial", priority: 5}

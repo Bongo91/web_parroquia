@@ -1981,12 +1981,65 @@ footer h3{
   display:none;
 }
 
-/* El cartel de Costura debe poder leerse completo. */
+/* Costura llena las tarjetas; en la ficha se conserva el cartel completo. */
 img[src="images/Costura.jpeg"]{
+  width:100%;
+  object-fit:cover;
+  object-position:center top;
+}
+.detail-image img[src="images/Costura.jpeg"],
+img[src="images/Confirmación.jpeg"]{
   object-fit:contain !important;
   background:#fff;
 }
-.detail-image img[src="images/Costura.jpeg"]{
+.detail-image img[src="images/Costura.jpeg"],
+.page-card img[src="images/Confirmación.jpeg"],
+.detail-image img[src="images/Confirmación.jpeg"]{
+  width:100%;
   height:auto;
+  min-height:0;
   aspect-ratio:auto;
+}
+.identity-member-link{
+  display:inline-block;
+  margin-top:12px;
+  padding:8px 12px;
+  border:1px solid currentColor;
+  border-radius:8px;
+  color:var(--color-secondary-deep);
+  font-size:.9rem;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.identity-member-link:hover{
+  background:var(--color-primary);
+}
+.identity-member-link:focus-visible{
+  outline:3px solid var(--color-secondary-deep);
+  outline-offset:3px;
+}
+
+/* La imagen horizontal del curso se muestra completa dentro de su ficha. */
+.detail-image img[src="images/curso-prematrimonial.png"]{
+  height:auto;
+  min-height:0;
+  aspect-ratio:auto;
+}
+
+/* Logos discretos dentro del contenido de las tarjetas. */
+.page-card img.community-logo{
+  display:block;
+  width:80px;
+  height:80px;
+  max-width:100%;
+  margin:0 auto 18px;
+  object-fit:contain;
+  aspect-ratio:auto;
+}
+
+/* En el tablón, el cartel de Confirmación llena el espacio de la tarjeta. */
+.featured-item img[src="images/Confirmación.jpeg"]{
+  width:100%;
+  object-fit:cover !important;
+  object-position:center 35%;
 }
