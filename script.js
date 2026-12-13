@@ -128,6 +128,7 @@ function setupGlobalNavigation(){
       {label: 'Cáritas', href: 'caritas.html'},
       {label: 'Biblioteca', href: 'biblioteca.html'},
       {label: 'Recursos', href: 'recursos.html'},
+      {label: 'Columbarios', href: 'columbarios.html'},
       {label: 'Visita de enfermos', href: 'visita-enfermos.html'}
     ]);
     const blog = [...navLinks.querySelectorAll('a')]
@@ -532,6 +533,41 @@ function buildInquiryWebmail(provider, email, groupTitle, subject, message){
   return `https://outlook.live.com/mail/0/deeplink/compose?${params}`;
 }
 
+// Conserva el nombre accesible y muestra iconos en los contactos habituales.
+function addContactIcon(link){
+  if(link.classList.contains('contact-button')) return;
+  const label = link.textContent.trim();
+  const href = link.getAttribute('href') || '';
+  const isWhatsApp = /^https:\/\/(chat\.whatsapp\.com|wa\.me)\//i.test(href);
+  const prefix = label.match(/^(Correo|Teléfono fijo|Teléfono|Móvil):\s*/i);
+  if(!isWhatsApp && !prefix) return;
+  link.setAttribute('aria-label', label);
+  link.title = label;
+  link.classList.add('contact-button');
+  const icon = document.createElement(isWhatsApp ? 'img' : 'span');
+  icon.className = 'contact-icon';
+  icon.setAttribute('aria-hidden', 'true');
+  if(isWhatsApp){
+    icon.src = 'images/Icons/whatsapp-line.png';
+    icon.alt = '';
+    icon.width = 24;
+    icon.height = 24;
+  } else {
+    const isMobile = /^tel:\+34[67]/.test(href) || /^Móvil/i.test(label);
+    icon.textContent = /^mailto:/i.test(href) ? '✉' : isMobile ? '📱' : '☎';
+  }
+  link.replaceChildren(icon);
+  const isWhatsAppGroup = /^https:\/\/chat\.whatsapp\.com\//i.test(href);
+  if(!isWhatsApp || isWhatsAppGroup){
+    const text = document.createElement('span');
+    text.textContent = isWhatsAppGroup ? 'Grupo de WhatsApp' : label.slice(prefix[0].length);
+    link.appendChild(text);
+  }
+}
+
+// Incluye los botones escritos directamente en páginas como Columbarios.
+document.querySelectorAll('a.btn').forEach(addContactIcon);
+
 function renderGroupContact(card){
   const root = document.getElementById('group-contact');
   if(!root || card.showContact === false) return;
@@ -550,6 +586,7 @@ function renderGroupContact(card){
     link.className = 'btn btn-secondary';
     link.href = contact.href;
     link.textContent = contact.label;
+    addContactIcon(link);
     if(/^https?:/i.test(contact.href)){
       link.target = '_blank';
       link.rel = 'noopener';

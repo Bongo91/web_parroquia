@@ -151,7 +151,7 @@ const parishCards = [
   // GRUPO: Primera Comunión (también aparece en: Sacramentos)
   {
   "id": "primera-comunion",
-    published: false,
+    published: true,
   "categories": [
     "infancia",
     "sacramentos"
@@ -162,13 +162,25 @@ const parishCards = [
   "summary": "Un itinerario de catequesis para conocer a Jesús, crecer en la fe y prepararse para recibir la Primera Comunión.",
   "description": "Un camino progresivo de catequesis para niños y familias que desean preparar la Primera Comunión.",
   "descriptionHtml": `
+    <p>En la <strong>Sagrada Comunión</strong> recibimos a Jesucristo, que se nos entrega en la Eucaristía como alimento de vida eterna. Compartir el mismo Pan expresa nuestra unión con Él y con toda la Iglesia.</p>
+    <p>Durante la misa nos preparamos con el Padrenuestro, el rito de la paz y la súplica del Cordero de Dios. Nos acercamos con fe y reverencia, respondemos «Amén» al recibir el Cuerpo de Cristo y dedicamos un tiempo a la oración y la acción de gracias.</p>
+    <h3>Preparación para la Primera Comunión</h3>
     <p>La catequesis de <strong>Primera Comunión</strong> acompaña a los niños y a sus familias en el descubrimiento de Jesús, del Evangelio y de la vida de la Iglesia.</p>
 
     <p>Es un camino progresivo, pensado aproximadamente para niños de 6 a 9 años y desarrollado a lo largo de tres años. Durante este tiempo se profundiza en la oración, la celebración, el perdón, la Eucaristía y el sentido de pertenecer a una comunidad cristiana.</p>
 
     <p>La preparación no se limita al día de la celebración: busca que los niños y sus familias vivan la fe de manera cercana, compartida y continuada en la parroquia.</p>
+    <p>Para consultar la preparación y solicitar información, contactad con la parroquia mediante los botones que encontraréis a continuación.</p>
+    <p>Para saber más: <a href="https://liturgiapapal.org/index.php/manual-de-liturgia/santa-misa/521-el-rito-de-la-comuni%C3%B3n.html" target="_blank" rel="noopener noreferrer">El rito de la comunión, en Liturgia Papal<span class="sr-only"> (se abre en una pestaña nueva)</span></a>.</p>
+    <p><a class="btn btn-secondary" href="https://liturgiapapal.org/attachments/article/496/Rito%20Comunion%20.pdf" target="_blank" rel="noopener noreferrer">Rito de la Comunión (PDF)<span class="sr-only"> (se abre en una pestaña nueva)</span></a></p>
   `,
-  "showContact": false,
+  "showContact": true,
+  "contacts": [
+    {label: "Correo: jesusysanmartin@gmail.com", href: "mailto:jesusysanmartin@gmail.com"},
+    {label: "Teléfono fijo: 916 840 374", href: "tel:+34916840374"},
+    {label: "Móvil: 618 811 654", href: "tel:+34618811654"},
+    {label: "Grupo de WhatsApp de la parroquia", href: parishContact.whatsappUrl}
+  ],
   "signupUrl": "",
 
 
@@ -400,18 +412,25 @@ const parishCards = [
   // TARJETA: SACRAMENTOS
   // ==================================================
 
-  // GRUPO: Preparación para el Bautismo
+  // GRUPO: Bautismo de niños
   {
   "id": "bautismo",
-    published: false,
+    published: true,
   "categories": [
     "sacramentos"
   ],
   "section": "sacramentos",
-  "title": "Preparación para el Bautismo",
-  "image": "images/logo_parroquia_1.jpeg",
-  "summary": "Acompañamiento para preparar el Bautismo con itinerarios según la edad.",
-  "description": "Acompañamiento para preparar el Bautismo con itinerarios según la edad. Próximamente ampliaremos la información de esta propuesta.",
+  "title": "Bautismo de niños",
+  "image": "images/bautizo.png",
+  "imageAlt": "Paloma que representa al Espíritu Santo sobre una pila bautismal",
+  "summary": "El comienzo de la vida cristiana: por el Bautismo recibimos una vida nueva en Cristo y somos hechos hijos de Dios y miembros de la Iglesia.",
+  "descriptionHtml": `
+    <p>El Bautismo es el sacramento que inicia nuestra vida cristiana. Por el agua y el Espíritu Santo somos liberados del pecado y recibimos una vida nueva en Cristo: somos hechos verdaderamente hijos adoptivos de Dios y miembros de la Iglesia.</p>
+    <p>En el Bautismo de los niños, los padres y padrinos profesan la fe y se comprometen a acompañarlos para que crezcan en el amor a Dios y al prójimo. La comunidad cristiana los acoge con alegría y los sostiene con su oración.</p>
+    <p>Para preparar el Bautismo de vuestro hijo, podéis contactar con la parroquia a través de los botones que encontraréis a continuación.</p>
+    <p>Para saber más: <a href="https://liturgiapapal.org/index.php/manual-de-liturgia/sacramentos/771-el-bautismo-de-ni%C3%B1os.html" target="_blank" rel="noopener noreferrer">El Bautismo de niños, en Liturgia Papal<span class="sr-only"> (se abre en una pestaña nueva)</span></a>.</p>
+    <p><a class="btn btn-secondary" href="https://liturgiapapal.org/attachments/article/612/3%20Parte.pdf" target="_blank" rel="noopener noreferrer">Rito del Bautismo de un solo niño (PDF)<span class="sr-only"> (se abre en una pestaña nueva)</span></a></p>
+  `,
   "signupUrl": "",
 
 
@@ -470,7 +489,7 @@ const parishCards = [
     title: "Curso prematrimonial",
     image: "images/curso-prematrimonial.png",
     imageAlt: "Alianzas de boda y el título Curso prematrimonial",
-    summary: "Preparad vuestro matrimonio con Jesús en el centro. Convocatorias en febrero, abril y mayo de 2027, de 20:45 a 22:00.",
+    summary: "Preparad vuestro matrimonio con Jesús en el centro. Convocatorias en febrero, abril y mayo de 2027, de lunes a viernes, de 20:45 a 22:00.",
     descriptionHtml: `
       <p>Jesús realizó el primer milagro de su vida pública en las bodas de Caná: convirtió el agua en vino y compartió la alegría de los esposos (Jn 2,1-11). Su presencia en aquella celebración muestra cuánto le importa el amor de los matrimonios y su deseo de acompañarlos.</p>
       <p>Para los católicos, el matrimonio es un sacramento: una alianza de amor fiel en la que los esposos se entregan el uno al otro y reciben la gracia de Cristo para caminar juntos. En Caná, Jesús da testimonio de la bondad de esta unión y nos invita a hacerle un lugar en el hogar, en las alegrías y también en las dificultades.</p>
@@ -483,7 +502,7 @@ const parishCards = [
         <li>Del <strong>12 al 16 de abril</strong>.</li>
         <li>Del <strong>24 al 28 de mayo</strong>.</li>
       </ul>
-      <p><strong>Horario de todas las convocatorias: de 20:45 a 22:00.</strong></p>
+      <p><strong>Horario de todas las convocatorias: de lunes a viernes, de 20:45 a 22:00.</strong></p>
       <p><strong>¡Inscribíos y empezad a preparar este camino juntos!</strong> Para solicitar la inscripción, indicad vuestros nombres y la convocatoria que os interesa por correo, llamad al fijo de la parroquia o contactad a través de nuestro grupo de WhatsApp.</p>
     `,
     signupUrl: "mailto:jesusysanmartin@gmail.com?subject=Inscripci%C3%B3n%20al%20curso%20prematrimonial",
@@ -901,6 +920,12 @@ const parishIdentityCards = [
     "name": "Seminarista Gonzalo",
     "image": "images/Seminarista Gonzalo.jpeg",
     "imageAlt": "Retrato del seminarista Gonzalo",
+    "description": ""
+  },
+  {
+    "name": "Seminarista Fernando",
+    "image": "images/Seminarista Fernando.jpeg",
+    "imageAlt": "Retrato del seminarista Fernando",
     "description": ""
   },
   {
